@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1000 Histórias Bíblicas Infantis Educativas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ====== FUNDO: imagem de Jesus com as crianças ======
+       COMO COLOCAR A IMAGEM:
+       1) Salve a imagem na pasta do projeto com o nome:  fundo.jpg
+          (pode ser .jpg ou .png — se for .png troque no styles.css em .bg-decor)
+       2) Pronto! Ela aparece automaticamente como fundo.
+  -->
+  <div class="bg-decor"></div>
+
+  <!-- ====== TOPO ====== -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">✦</div>
+      <div class="brand-text">
+        <h1>1000 Histórias Bíblicas</h1>
+        <span>Infantis • Educativas</span>
+      </div>
+    </div>
+    <div class="brand-badge">Área de Membros</div>
+  </header>
+
+  <main class="content">
+
+    <!-- ============================================================ -->
+    <!-- ABA: INÍCIO                                                  -->
+    <!-- ============================================================ -->
+    <section class="tab-panel active" id="inicio">
+
+      <!-- HERO -->
+      <div class="hero">
+        <!-- TROQUE a imagem de fundo do hero no CSS (.hero) ou aqui via style -->
+        <div class="hero-overlay"></div>
+        <div class="hero-inner">
+          <span class="hero-tag">Bem-vindo(a) 🌟</span>
+          <h2>Aventuras que ensinam valores eternos</h2>
+          <p>Mais de 1000 histórias para encantar, educar e aproximar as crianças da Palavra.</p>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h3>📚 Temas Educativos</h3>
+        <p>Escolha um tema para começar a jornada</p>
+      </div>
+
+      <!-- GRID DOS 20 TEMAS -->
+      <div class="grid" id="grid-temas">
+        <!-- Os 20 cards são gerados pelo script.js a partir da lista TEMAS -->
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- ABA: BÔNUS                                                   -->
+    <!-- ============================================================ -->
+    <section class="tab-panel" id="bonus">
+      <div class="section-head">
+        <h3>🎁 Bônus Exclusivos</h3>
+        <p>Presentes especiais para você e sua família</p>
+      </div>
+      <div class="grid" id="grid-bonus">
+        <!-- Cards de bônus gerados pelo script.js -->
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- ABA: MAIS CONTEÚDOS                                          -->
+    <!-- ============================================================ -->
+    <section class="tab-panel" id="mais">
+      <div class="section-head">
+        <h3>✨ Mais Conteúdos</h3>
+        <p>Material extra para enriquecer o aprendizado</p>
+      </div>
+      <div class="em-breve">
+        <div class="em-breve-ico">🔒</div>
+        <h4>Mais conteúdos em breve</h4>
+        <p>Estamos preparando novidades especiais para você. Fique de olho! ✨</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ====== BARRA FIXA INFERIOR (3 HOLDERS) ====== -->
+  <nav class="tabbar">
+    <button class="tab-btn active" data-tab="inicio">
+      <span class="tab-ico">🏠</span>
+      <span class="tab-label">Início</span>
+    </button>
+    <button class="tab-btn" data-tab="bonus">
+      <span class="tab-ico">🎁</span>
+      <span class="tab-label">Bônus</span>
+    </button>
+    <button class="tab-btn" data-tab="mais">
+      <span class="tab-ico">✨</span>
+      <span class="tab-label">Mais Conteúdos</span>
+    </button>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,335 @@
+/* ===================================================================
+   1000 HISTÓRIAS BÍBLICAS INFANTIS — ÁREA DE MEMBROS
+   Paleta: céu noturno + dourado + lilás (clima mágico infantil)
+   =================================================================== */
+
+:root {
+  --bg-1: #ffffff;
+  --bg-2: #fffaf0;
+  --bg-3: #fdf3f7;
+  --gold: #e0a526;
+  --gold-deep: #c8881a;
+  --lilac: #8b5cf6;
+  --pink: #ec6f9e;
+  --text: #2c2350;
+  --muted: #7a7290;
+  --card: #ffffff;
+  --card-border: rgba(44, 35, 80, 0.10);
+  --shadow: 0 14px 34px rgba(80, 60, 130, 0.14);
+  --radius: 22px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Nunito', system-ui, sans-serif;
+  color: var(--text);
+  background: linear-gradient(170deg, var(--bg-1) 0%, var(--bg-2) 50%, var(--bg-3) 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  padding-bottom: 96px; /* espaço para a tabbar fixa */
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .hero-btn, .tab-label, .brand-text h1 {
+  font-family: 'Baloo 2', 'Nunito', sans-serif;
+}
+
+/* ===================== FUNDO: imagem de Jesus com as crianças ===================== */
+/* Coloque o arquivo "fundo.jpg" na pasta do projeto e ele aparece aqui.
+   (Se a sua imagem for .png, troque fundo.jpg por fundo.png abaixo.) */
+.bg-decor {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+  background-image: url("fundo.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+/* véu branco suave por cima da imagem para manter os cards bem legíveis */
+.bg-decor::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,.78), rgba(255,255,255,.86));
+}
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50%      { transform: translateY(-16px) rotate(4deg); }
+}
+
+/* ===================== TOPO ===================== */
+.topbar {
+  position: relative; /* rola junto com a página, não fica fixo */
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px clamp(16px, 4vw, 48px);
+  background: transparent;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.brand { display: flex; align-items: center; gap: 14px; }
+
+.brand-mark {
+  width: 50px; height: 50px;
+  display: grid; place-items: center;
+  font-size: 26px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+  color: #4a2c00;
+  box-shadow: 0 8px 20px rgba(245, 166, 35, .45);
+}
+
+.brand-text h1 { font-size: clamp(17px, 2.4vw, 24px); line-height: 1.1; font-weight: 800; }
+.brand-text span {
+  font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--gold);
+}
+
+.brand-badge {
+  font-size: 12px; font-weight: 800;
+  padding: 8px 16px; border-radius: 999px;
+  background: rgba(224,165,38,.12);
+  border: 1px solid rgba(224,165,38,.35);
+  color: var(--gold-deep);
+  white-space: nowrap;
+}
+
+/* ===================== CONTEÚDO ===================== */
+.content { position: relative; z-index: 2; padding: clamp(16px, 4vw, 40px); max-width: 1180px; margin: 0 auto; }
+
+.tab-panel { display: none; animation: fade .4s ease; }
+.tab-panel.active { display: block; }
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===================== HERO ===================== */
+.hero {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  min-height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin-bottom: 30px;
+  box-shadow: var(--shadow);
+  /* TROQUE aqui pela sua imagem de capa: background-image: url('capa.jpg'); */
+  background:
+    radial-gradient(circle at 75% 30%, rgba(255,207,92,.35), transparent 55%),
+    linear-gradient(120deg, #3d2682, #6d28d9 60%, #db2777);
+  background-size: cover;
+  background-position: center;
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 30%, rgba(20,12,48,.85) 100%);
+}
+.hero-inner { position: relative; padding: clamp(16px, 3vw, 28px); max-width: 620px; margin: 0 auto; }
+.hero-tag {
+  display: inline-block; font-weight: 800; font-size: 13px;
+  padding: 6px 14px; border-radius: 999px;
+  background: rgba(255,255,255,.18); margin-bottom: 12px;
+  color: #ffffff;
+}
+.hero h2 { font-size: clamp(20px, 3.2vw, 30px); line-height: 1.1; margin-bottom: 8px; color: #ffffff; text-shadow: 0 2px 8px rgba(0,0,0,.4); }
+.hero p { color: #efe7ff; font-size: clamp(13px, 1.8vw, 15px); margin-bottom: 0; }
+.hero-btn {
+  display: inline-block; text-decoration: none;
+  font-weight: 800; font-size: 16px;
+  padding: 14px 28px; border-radius: 999px;
+  color: #4a2c00;
+  background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+  box-shadow: 0 10px 24px rgba(245,166,35,.5);
+  transition: transform .2s, box-shadow .2s;
+}
+.hero-btn:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 14px 30px rgba(245,166,35,.65); }
+
+/* ===================== CABEÇALHO DE SEÇÃO ===================== */
+.section-head { margin-bottom: 22px; }
+.section-head h3 { font-size: clamp(20px, 3vw, 28px); }
+.section-head p { color: var(--muted); font-size: 15px; margin-top: 4px; }
+
+/* ===================== GRID DE CARDS ===================== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: clamp(14px, 2.5vw, 22px);
+}
+
+.card {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s;
+  display: flex;
+  flex-direction: column;
+}
+.card:hover {
+  transform: translateY(-6px) scale(1.02);
+  border-color: var(--gold);
+  box-shadow: 0 22px 44px rgba(0,0,0,.55);
+}
+
+.card-thumb {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  background-size: cover;
+  background-position: center;
+  display: grid;
+  place-items: center;
+  /* gradiente placeholder — substituído pela imagem via inline style */
+}
+.card-ico { font-size: 44px; }
+.card-thumb::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,.78));
+}
+
+/* título em branco sobre a thumbnail */
+.card-overlay {
+  position: absolute;
+  z-index: 2;
+  left: 0; right: 0; bottom: 0;
+  padding: 12px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.card-num {
+  position: absolute; top: 10px; left: 10px;
+  z-index: 2;
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 800; font-size: 13px;
+  width: 30px; height: 30px;
+  display: grid; place-items: center;
+  border-radius: 10px;
+  background: rgba(0,0,0,.45);
+  border: 1px solid rgba(255,255,255,.25);
+  color: var(--gold);
+}
+.card-play {
+  position: absolute; z-index: 2;
+  width: 54px; height: 54px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  font-size: 20px; color: #4a2c00;
+  background: rgba(255,255,255,.92);
+  opacity: 0; transform: scale(.6);
+  transition: opacity .25s, transform .25s;
+}
+.card:hover .card-play { opacity: 1; transform: scale(1); }
+
+.card-title {
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 700; font-size: 15px; line-height: 1.2;
+  color: #ffffff;
+  text-shadow: 0 2px 6px rgba(0,0,0,.7), 0 0 2px rgba(0,0,0,.5);
+}
+.card-sub {
+  font-size: 12px; font-weight: 700;
+  color: rgba(255,255,255,.9);
+  text-shadow: 0 1px 4px rgba(0,0,0,.7);
+}
+
+.card-body { padding: 8px; }
+
+.card-access {
+  display: block;
+  text-align: center;
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 700; font-size: 11px;
+  padding: 6px 8px;
+  border-radius: 9px;
+  color: #4a2c00;
+  background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+  box-shadow: 0 4px 10px rgba(224,165,38,.3);
+  transition: transform .2s, box-shadow .2s, filter .2s;
+}
+.card:hover .card-access {
+  filter: brightness(1.06);
+  box-shadow: 0 8px 18px rgba(224,165,38,.5);
+}
+
+/* ===================== TABBAR FIXA (3 HOLDERS) ===================== */
+.tabbar {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: space-around;
+  align-items: stretch;
+  padding: 8px max(8px, env(safe-area-inset-bottom, 8px));
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(18px);
+  border-top: 1px solid var(--card-border);
+  box-shadow: 0 -8px 28px rgba(80, 60, 130, 0.12);
+}
+
+.tab-btn {
+  flex: 1;
+  background: none;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 4px;
+  border-radius: 16px;
+  transition: color .2s, background .2s, transform .15s;
+  font-family: inherit;
+}
+.tab-btn .tab-ico { font-size: 22px; transition: transform .2s; }
+.tab-btn .tab-label { font-size: 12px; font-weight: 800; }
+
+.tab-btn:hover { color: var(--text); }
+.tab-btn.active {
+  color: var(--gold);
+  background: rgba(255,207,92,.12);
+}
+.tab-btn.active .tab-ico { transform: translateY(-2px) scale(1.15); }
+
+/* ===================== AVISO "EM BREVE" ===================== */
+.em-breve {
+  text-align: center;
+  padding: clamp(36px, 8vw, 70px) 24px;
+  border-radius: var(--radius);
+  background: var(--card);
+  border: 1px dashed rgba(224,165,38,.45);
+  box-shadow: var(--shadow);
+}
+.em-breve-ico {
+  font-size: 54px;
+  margin-bottom: 12px;
+  animation: floatY 4s ease-in-out infinite;
+}
+.em-breve h4 {
+  font-family: 'Baloo 2', sans-serif;
+  font-size: clamp(20px, 4vw, 26px);
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.em-breve p { color: var(--muted); font-size: 15px; max-width: 420px; margin: 0 auto; }
+
+/* ===================== RESPONSIVO ===================== */
+@media (max-width: 480px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .brand-badge { display: none; }
+}
